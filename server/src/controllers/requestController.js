@@ -4,8 +4,10 @@ import Coach from '../models/Coach.js';
 import Train from '../models/Train.js';
 import { getIO } from '../socket/io.js';
 
-const generateRequestId = () => {
-  return `REQ-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+// Generates a simple, human-readable sequential ID (e.g. REQ-0001).
+const generateRequestId = async () => {
+  const count = await Request.countDocuments();
+  return `REQ-${String(count + 1).padStart(4, '0')}`;
 };
 
 export const createRequest = async (req, res) => {
@@ -38,7 +40,7 @@ export const createRequest = async (req, res) => {
     }
 
     const request = await Request.create({
-      requestId: generateRequestId(),
+      requestId: await generateRequestId(),
       trainId: coach.trainId._id,
       coachId: coach._id,
       seatId: seat._id,
@@ -53,7 +55,7 @@ export const createRequest = async (req, res) => {
     const populatedRequest = await Request.findById(request._id)
       .populate('trainId', 'trainNumber trainName')
       .populate('coachId', 'coachNumber coachType')
-      .populate('seatId', 'seatNumber qrId')
+      .populate('seatId', 'seatNumber qrId passengerName passengerAge')
       .populate('targetStaff', 'name email');
 
     // Notify connected staff in real time
@@ -103,7 +105,7 @@ export const createGenericEmergency = async (req, res) => {
     }
 
     const request = await Request.create({
-      requestId: generateRequestId(),
+      requestId: await generateRequestId(),
       trainId,
       coachId,
       seatId: storedSeatId,
@@ -144,7 +146,7 @@ export const getRequests = async (req, res) => {
     const requests = await Request.find(query)
       .populate('trainId', 'trainNumber trainName')
       .populate('coachId', 'coachNumber coachType')
-      .populate('seatId', 'seatNumber qrId')
+      .populate('seatId', 'seatNumber qrId passengerName passengerAge')
       .populate('assignedStaff', 'name email')
       .populate('targetStaff', 'name email')
       .sort({ createdAt: -1 });
@@ -160,7 +162,7 @@ export const getRequest = async (req, res) => {
     const request = await Request.findById(req.params.id)
       .populate('trainId', 'trainNumber trainName')
       .populate('coachId', 'coachNumber coachType')
-      .populate('seatId', 'seatNumber qrId')
+      .populate('seatId', 'seatNumber qrId passengerName passengerAge')
       .populate('assignedStaff', 'name email')
       .populate('targetStaff', 'name email');
 
@@ -199,7 +201,7 @@ export const updateRequestStatus = async (req, res) => {
     const populatedRequest = await Request.findById(request._id)
       .populate('trainId', 'trainNumber trainName')
       .populate('coachId', 'coachNumber coachType')
-      .populate('seatId', 'seatNumber qrId')
+      .populate('seatId', 'seatNumber qrId passengerName passengerAge')
       .populate('assignedStaff', 'name email')
       .populate('targetStaff', 'name email');
 

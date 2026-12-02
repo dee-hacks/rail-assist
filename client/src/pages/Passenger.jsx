@@ -75,11 +75,11 @@ const Passenger = () => {
     { category: 'WATER', icon: '💧', label: 'Water', color: 'bg-blue-500' },
     { category: 'FOOD', icon: '🍱', label: 'Food', color: 'bg-orange-500' },
     { category: 'CLEANING', icon: '🧹', label: 'Cleaning', color: 'bg-green-500' },
-    { category: 'GENERAL_ASSISTANCE', icon: '🧑‍✈️', label: 'Assistance', color: 'bg-purple-500' },
+    { category: 'GENERAL_ASSISTANCE', icon: '🧑🚈', label: 'Assistance', color: 'bg-purple-500' },
     { category: 'MEDICAL_ASSISTANCE', icon: '🩺', label: 'Medical', color: 'bg-red-500' },
     { category: 'SECURITY_CONCERN', icon: '🔐', label: 'Security', color: 'bg-yellow-500' },
-    { category: 'LOST_CHILD', icon: '👶', label: 'Lost Child', color: 'bg-pink-500' },
-    { category: 'SERIOUS_COACH_ISSUE', icon: '🚻', label: 'Coach Issue', color: 'bg-gray-500' }
+    { category: 'SERIOUS_COACH_ISSUE', icon: '🚻', label: 'Coach Issue', color: 'bg-gray-500' },
+    { category: 'OTHER_ISSUES', icon: '🔗', label: 'Other Issue' , color: 'bg-violet-500'}
   ];
 
   return (
@@ -129,17 +129,6 @@ const Passenger = () => {
               <div className="font-semibold">{item.label}</div>
             </Link>
           ))}
-        </div>
-
-        <div className="max-w-md mx-auto mb-8">
-          <Link
-            to={`/passenger/${qrId}/emergency`}
-            className="btn-emergency w-full text-center block"
-          >
-            <div className="text-3xl mb-2">🚨</div>
-            <div className="text-xl font-bold">EMERGENCY</div>
-            <div className="text-sm">REQUEST IMMEDIATE HELP</div>
-          </Link>
         </div>
 
         <div className="text-center">

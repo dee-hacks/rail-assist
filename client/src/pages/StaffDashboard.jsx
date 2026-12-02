@@ -133,6 +133,9 @@ const StaffDashboard = () => {
                       }</p>
                     ) : null}
                     {request.description ? <p><strong>Details:</strong> {request.description}</p> : null}
+                    {request.seatId?.passengerName ? (
+                      <p><strong>Passenger:</strong> {request.seatId.passengerName}{request.seatId.passengerAge ? ` (Age ${request.seatId.passengerAge})` : ''}</p>
+                    ) : null}
                     {request.targetStaff ? (
                       <p><strong>For Staff:</strong> {request.targetStaff.name}</p>
                     ) : null}
